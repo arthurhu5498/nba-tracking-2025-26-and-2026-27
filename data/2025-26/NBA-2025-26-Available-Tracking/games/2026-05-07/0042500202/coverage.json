@@ -1,0 +1,1537 @@
+{
+  "schema_version": "nba-gamepulse-tracking/1.0",
+  "game_id": "0042500202",
+  "all_published_events_retrieved": true,
+  "source_max_timestamp_ms": 1778204579180,
+  "last_event_timestamp_ms": 1778204579180,
+  "first_frame_utc": "2026-05-07T23:00:52.080Z",
+  "last_frame_utc": "2026-05-08T01:42:59.180Z",
+  "frames": 32620,
+  "frames_with_positions": 28000,
+  "frames_with_ball": 25335,
+  "frames_with_all_ten_and_ball": 10615,
+  "source_interpolated_frames": 415,
+  "unmatched_player_observations": 0,
+  "source_frame_fragments": 32620,
+  "empty_source_frames": 4620,
+  "same_timestamp_fragments_merged": 0,
+  "invalid_source_frames": 0,
+  "invalid_entity_positions": 0,
+  "median_keyframe_interval_ms": 200,
+  "frames_by_period_or_phase": {
+    "pregame": 733,
+    "1": 6771,
+    "interval": 1090,
+    "2": 7565,
+    "3": 7502,
+    "4": 8959
+  },
+  "nonempty_frames_by_period_or_phase": {
+    "pregame": 0,
+    "1": 6238,
+    "interval": 2,
+    "2": 7002,
+    "3": 6802,
+    "4": 7956
+  },
+  "periods_without_coordinate_observations": [],
+  "timestamp_gaps_over_1s": [
+    {
+      "from_ms": 1778199250328,
+      "to_ms": 1778199252829,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199252829,
+      "to_ms": 1778199255329,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199255329,
+      "to_ms": 1778199257829,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199257829,
+      "to_ms": 1778199260329,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199260329,
+      "to_ms": 1778199262830,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199262830,
+      "to_ms": 1778199265330,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199265330,
+      "to_ms": 1778199267830,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199267830,
+      "to_ms": 1778199270331,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199270331,
+      "to_ms": 1778199272832,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199272832,
+      "to_ms": 1778199275332,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199275332,
+      "to_ms": 1778199277832,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199277832,
+      "to_ms": 1778199280333,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199280333,
+      "to_ms": 1778199282833,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199282833,
+      "to_ms": 1778199285334,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199285334,
+      "to_ms": 1778199287881,
+      "duration_ms": 2547
+    },
+    {
+      "from_ms": 1778199287881,
+      "to_ms": 1778199290382,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199290382,
+      "to_ms": 1778199292886,
+      "duration_ms": 2504
+    },
+    {
+      "from_ms": 1778199292886,
+      "to_ms": 1778199295386,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199295386,
+      "to_ms": 1778199297891,
+      "duration_ms": 2505
+    },
+    {
+      "from_ms": 1778199297891,
+      "to_ms": 1778199300392,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199300392,
+      "to_ms": 1778199302892,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199302892,
+      "to_ms": 1778199305392,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199305392,
+      "to_ms": 1778199307892,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199307892,
+      "to_ms": 1778199310392,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199310392,
+      "to_ms": 1778199312893,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199312893,
+      "to_ms": 1778199315393,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199315393,
+      "to_ms": 1778199317893,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199317893,
+      "to_ms": 1778199320394,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199320394,
+      "to_ms": 1778199322895,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199322895,
+      "to_ms": 1778199325398,
+      "duration_ms": 2503
+    },
+    {
+      "from_ms": 1778199325398,
+      "to_ms": 1778199327898,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199327898,
+      "to_ms": 1778199330398,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199330398,
+      "to_ms": 1778199332898,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199332898,
+      "to_ms": 1778199335398,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199335398,
+      "to_ms": 1778199337898,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199337898,
+      "to_ms": 1778199340399,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199340399,
+      "to_ms": 1778199342900,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199342900,
+      "to_ms": 1778199345401,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199345401,
+      "to_ms": 1778199347901,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199347901,
+      "to_ms": 1778199350402,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199350402,
+      "to_ms": 1778199352902,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199352902,
+      "to_ms": 1778199355403,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199355403,
+      "to_ms": 1778199357904,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199357904,
+      "to_ms": 1778199360404,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199360404,
+      "to_ms": 1778199362904,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199362904,
+      "to_ms": 1778199365405,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199365405,
+      "to_ms": 1778199367905,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199367905,
+      "to_ms": 1778199370405,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199370405,
+      "to_ms": 1778199372905,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199372905,
+      "to_ms": 1778199375406,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199375406,
+      "to_ms": 1778199377907,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199377907,
+      "to_ms": 1778199380406,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199380406,
+      "to_ms": 1778199382906,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199382906,
+      "to_ms": 1778199385686,
+      "duration_ms": 2780
+    },
+    {
+      "from_ms": 1778199385686,
+      "to_ms": 1778199388186,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199388186,
+      "to_ms": 1778199390687,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199390687,
+      "to_ms": 1778199393187,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199393187,
+      "to_ms": 1778199395687,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199395687,
+      "to_ms": 1778199398187,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199398187,
+      "to_ms": 1778199400687,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199400687,
+      "to_ms": 1778199403187,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199403187,
+      "to_ms": 1778199405687,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199405687,
+      "to_ms": 1778199408188,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199408188,
+      "to_ms": 1778199410689,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199410689,
+      "to_ms": 1778199413188,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199413188,
+      "to_ms": 1778199415688,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199415688,
+      "to_ms": 1778199418188,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199418188,
+      "to_ms": 1778199420689,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199420689,
+      "to_ms": 1778199423188,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199423188,
+      "to_ms": 1778199425689,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199425689,
+      "to_ms": 1778199428189,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199428189,
+      "to_ms": 1778199430690,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199430690,
+      "to_ms": 1778199433190,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199433190,
+      "to_ms": 1778199435690,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199435690,
+      "to_ms": 1778199438190,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199438190,
+      "to_ms": 1778199440690,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199440690,
+      "to_ms": 1778199443191,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199443191,
+      "to_ms": 1778199445786,
+      "duration_ms": 2595
+    },
+    {
+      "from_ms": 1778199445786,
+      "to_ms": 1778199448287,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199448287,
+      "to_ms": 1778199450787,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199450787,
+      "to_ms": 1778199453288,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199453288,
+      "to_ms": 1778199455787,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199455787,
+      "to_ms": 1778199458287,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199458287,
+      "to_ms": 1778199460787,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199460787,
+      "to_ms": 1778199463287,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199463287,
+      "to_ms": 1778199465787,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199465787,
+      "to_ms": 1778199468288,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199468288,
+      "to_ms": 1778199470789,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199470789,
+      "to_ms": 1778199473290,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199473290,
+      "to_ms": 1778199475789,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199475789,
+      "to_ms": 1778199478290,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199478290,
+      "to_ms": 1778199480789,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199480789,
+      "to_ms": 1778199483289,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199483289,
+      "to_ms": 1778199485789,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199485789,
+      "to_ms": 1778199488289,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199488289,
+      "to_ms": 1778199490789,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199490789,
+      "to_ms": 1778199493290,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199493290,
+      "to_ms": 1778199495790,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199495790,
+      "to_ms": 1778199498291,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199498291,
+      "to_ms": 1778199500791,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199500791,
+      "to_ms": 1778199503292,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199503292,
+      "to_ms": 1778199505792,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199505792,
+      "to_ms": 1778199508292,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199508292,
+      "to_ms": 1778199510793,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199510793,
+      "to_ms": 1778199513293,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199513293,
+      "to_ms": 1778199515793,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199515793,
+      "to_ms": 1778199518293,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199518293,
+      "to_ms": 1778199520793,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199520793,
+      "to_ms": 1778199523293,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199523293,
+      "to_ms": 1778199525794,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199525794,
+      "to_ms": 1778199528294,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199528294,
+      "to_ms": 1778199530795,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199530795,
+      "to_ms": 1778199533295,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199533295,
+      "to_ms": 1778199535795,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199535795,
+      "to_ms": 1778199538296,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199538296,
+      "to_ms": 1778199540795,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199540795,
+      "to_ms": 1778199543296,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199543296,
+      "to_ms": 1778199545796,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199545796,
+      "to_ms": 1778199548296,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199548296,
+      "to_ms": 1778199550796,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199550796,
+      "to_ms": 1778199553297,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199553297,
+      "to_ms": 1778199555797,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199555797,
+      "to_ms": 1778199558297,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199558297,
+      "to_ms": 1778199560798,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199560798,
+      "to_ms": 1778199563297,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199563297,
+      "to_ms": 1778199565797,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199565797,
+      "to_ms": 1778199568297,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199568297,
+      "to_ms": 1778199570797,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199570797,
+      "to_ms": 1778199573298,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199573298,
+      "to_ms": 1778199575798,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199575798,
+      "to_ms": 1778199578299,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199578299,
+      "to_ms": 1778199580799,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199580799,
+      "to_ms": 1778199583299,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199583299,
+      "to_ms": 1778199585799,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199585799,
+      "to_ms": 1778199588299,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199588299,
+      "to_ms": 1778199590800,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199590800,
+      "to_ms": 1778199593300,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199593300,
+      "to_ms": 1778199595801,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199595801,
+      "to_ms": 1778199598301,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199598301,
+      "to_ms": 1778199600802,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199600802,
+      "to_ms": 1778199603302,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199603302,
+      "to_ms": 1778199605802,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199605802,
+      "to_ms": 1778199608303,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199608303,
+      "to_ms": 1778199610804,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199610804,
+      "to_ms": 1778199613305,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199613305,
+      "to_ms": 1778199615805,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199615805,
+      "to_ms": 1778199618306,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199618306,
+      "to_ms": 1778199620806,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199620806,
+      "to_ms": 1778199623306,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199623306,
+      "to_ms": 1778199625806,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199625806,
+      "to_ms": 1778199628306,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199628306,
+      "to_ms": 1778199630807,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199630807,
+      "to_ms": 1778199633308,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199633308,
+      "to_ms": 1778199635807,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199635807,
+      "to_ms": 1778199638307,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199638307,
+      "to_ms": 1778199640807,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199640807,
+      "to_ms": 1778199643307,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199643307,
+      "to_ms": 1778199645808,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199645808,
+      "to_ms": 1778199648308,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199648308,
+      "to_ms": 1778199650808,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199650808,
+      "to_ms": 1778199653308,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199653308,
+      "to_ms": 1778199655808,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199655808,
+      "to_ms": 1778199658308,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199658308,
+      "to_ms": 1778199660808,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199660808,
+      "to_ms": 1778199663308,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199663308,
+      "to_ms": 1778199665809,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199665809,
+      "to_ms": 1778199668309,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199668309,
+      "to_ms": 1778199670881,
+      "duration_ms": 2572
+    },
+    {
+      "from_ms": 1778199670881,
+      "to_ms": 1778199673382,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199673382,
+      "to_ms": 1778199675981,
+      "duration_ms": 2599
+    },
+    {
+      "from_ms": 1778199675981,
+      "to_ms": 1778199678481,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199678481,
+      "to_ms": 1778199680982,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199680982,
+      "to_ms": 1778199683483,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199683483,
+      "to_ms": 1778199685984,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199685984,
+      "to_ms": 1778199688484,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199688484,
+      "to_ms": 1778199690984,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199690984,
+      "to_ms": 1778199693484,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199693484,
+      "to_ms": 1778199695984,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199695984,
+      "to_ms": 1778199698484,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199698484,
+      "to_ms": 1778199700984,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199700984,
+      "to_ms": 1778199703484,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199703484,
+      "to_ms": 1778199705984,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199705984,
+      "to_ms": 1778199708484,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199708484,
+      "to_ms": 1778199710994,
+      "duration_ms": 2510
+    },
+    {
+      "from_ms": 1778199710994,
+      "to_ms": 1778199713494,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199713494,
+      "to_ms": 1778199715995,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199715995,
+      "to_ms": 1778199718495,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199718495,
+      "to_ms": 1778199720995,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199720995,
+      "to_ms": 1778199723496,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199723496,
+      "to_ms": 1778199725996,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199725996,
+      "to_ms": 1778199728497,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199728497,
+      "to_ms": 1778199730997,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199730997,
+      "to_ms": 1778199733497,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199733497,
+      "to_ms": 1778199736085,
+      "duration_ms": 2588
+    },
+    {
+      "from_ms": 1778199736085,
+      "to_ms": 1778199738586,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199738586,
+      "to_ms": 1778199741086,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199741086,
+      "to_ms": 1778199743586,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199743586,
+      "to_ms": 1778199746086,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199746086,
+      "to_ms": 1778199748586,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199748586,
+      "to_ms": 1778199751086,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199751086,
+      "to_ms": 1778199753586,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199753586,
+      "to_ms": 1778199756086,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199756086,
+      "to_ms": 1778199758587,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199758587,
+      "to_ms": 1778199761087,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199761087,
+      "to_ms": 1778199763587,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199763587,
+      "to_ms": 1778199766087,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199766087,
+      "to_ms": 1778199768587,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199768587,
+      "to_ms": 1778199771087,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199771087,
+      "to_ms": 1778199773587,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199773587,
+      "to_ms": 1778199776087,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199776087,
+      "to_ms": 1778199778587,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199778587,
+      "to_ms": 1778199781088,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199781088,
+      "to_ms": 1778199783588,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199783588,
+      "to_ms": 1778199786088,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199786088,
+      "to_ms": 1778199788589,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199788589,
+      "to_ms": 1778199791090,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199791090,
+      "to_ms": 1778199793591,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199793591,
+      "to_ms": 1778199796092,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199796092,
+      "to_ms": 1778199798591,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199798591,
+      "to_ms": 1778199801188,
+      "duration_ms": 2597
+    },
+    {
+      "from_ms": 1778199801188,
+      "to_ms": 1778199803688,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199803688,
+      "to_ms": 1778199806188,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199806188,
+      "to_ms": 1778199808688,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199808688,
+      "to_ms": 1778199811188,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199811188,
+      "to_ms": 1778199813688,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199813688,
+      "to_ms": 1778199816188,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199816188,
+      "to_ms": 1778199818689,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199818689,
+      "to_ms": 1778199821189,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199821189,
+      "to_ms": 1778199823690,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199823690,
+      "to_ms": 1778199826191,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199826191,
+      "to_ms": 1778199828890,
+      "duration_ms": 2699
+    },
+    {
+      "from_ms": 1778199828890,
+      "to_ms": 1778199831390,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199831390,
+      "to_ms": 1778199833891,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199833891,
+      "to_ms": 1778199836391,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199836391,
+      "to_ms": 1778199838892,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199838892,
+      "to_ms": 1778199841393,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199841393,
+      "to_ms": 1778199843894,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199843894,
+      "to_ms": 1778199846394,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199846394,
+      "to_ms": 1778199848895,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199848895,
+      "to_ms": 1778199851396,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199851396,
+      "to_ms": 1778199853896,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199853896,
+      "to_ms": 1778199856396,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199856396,
+      "to_ms": 1778199858896,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199858896,
+      "to_ms": 1778199861396,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199861396,
+      "to_ms": 1778199863897,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199863897,
+      "to_ms": 1778199866397,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199866397,
+      "to_ms": 1778199868897,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199868897,
+      "to_ms": 1778199871397,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199871397,
+      "to_ms": 1778199873897,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199873897,
+      "to_ms": 1778199876398,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199876398,
+      "to_ms": 1778199878899,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199878899,
+      "to_ms": 1778199881484,
+      "duration_ms": 2585
+    },
+    {
+      "from_ms": 1778199881484,
+      "to_ms": 1778199883984,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199883984,
+      "to_ms": 1778199886489,
+      "duration_ms": 2505
+    },
+    {
+      "from_ms": 1778199886489,
+      "to_ms": 1778199888989,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199888989,
+      "to_ms": 1778199891489,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199891489,
+      "to_ms": 1778199893990,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199893990,
+      "to_ms": 1778199896490,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199896490,
+      "to_ms": 1778199898990,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199898990,
+      "to_ms": 1778199901490,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199901490,
+      "to_ms": 1778199903990,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199903990,
+      "to_ms": 1778199906490,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199906490,
+      "to_ms": 1778199908990,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199908990,
+      "to_ms": 1778199911490,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199911490,
+      "to_ms": 1778199913990,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199913990,
+      "to_ms": 1778199916490,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199916490,
+      "to_ms": 1778199918991,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199918991,
+      "to_ms": 1778199921491,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199921491,
+      "to_ms": 1778199923991,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199923991,
+      "to_ms": 1778199926492,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199926492,
+      "to_ms": 1778199928992,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199928992,
+      "to_ms": 1778199931492,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199931492,
+      "to_ms": 1778199933993,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199933993,
+      "to_ms": 1778199936493,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199936493,
+      "to_ms": 1778199938994,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199938994,
+      "to_ms": 1778199941493,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199941493,
+      "to_ms": 1778199943993,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199943993,
+      "to_ms": 1778199946494,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199946494,
+      "to_ms": 1778199948994,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199948994,
+      "to_ms": 1778199951495,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199951495,
+      "to_ms": 1778199953994,
+      "duration_ms": 2499
+    },
+    {
+      "from_ms": 1778199953994,
+      "to_ms": 1778199956494,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199956494,
+      "to_ms": 1778199958995,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199958995,
+      "to_ms": 1778199961496,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778199961496,
+      "to_ms": 1778199963996,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199963996,
+      "to_ms": 1778199966496,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199966496,
+      "to_ms": 1778199968996,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778199968996,
+      "to_ms": 1778199971147,
+      "duration_ms": 2151
+    },
+    {
+      "from_ms": 1778204563829,
+      "to_ms": 1778204566329,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778204566329,
+      "to_ms": 1778204568829,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778204568829,
+      "to_ms": 1778204571330,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1778204571330,
+      "to_ms": 1778204573830,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1778204573830,
+      "to_ms": 1778204576680,
+      "duration_ms": 2850
+    },
+    {
+      "from_ms": 1778204576680,
+      "to_ms": 1778204579180,
+      "duration_ms": 2500
+    }
+  ],
+  "notes": [
+    "This reports the published Game Pulse keyframes, not full-rate Hawk-Eye data.",
+    "Missing positions remain missing; no temporal player or ball interpolation is performed.",
+    "All published events retrieved does not imply every player is observed in every frame.",
+    "Game/shot clocks are interpolated only while the source says their clocks are running.",
+    "A period without labeled coordinate observations can result from missing companion clock labels; it does not alone establish missing movement data.",
+    "Complete refers to all retained events returned by the public history route through its independently observed watermark, not guaranteed complete tracking of the game.",
+    "Raw source data is in inches; normalized tracking.jsonl.gz is in feet with original axes."
+  ],
+  "source_watermarks": {
+    "positions": {
+      "maximum_ms": 1778204579180,
+      "last_event_ms": 1778204579180,
+      "reached": true
+    },
+    "companion": {
+      "maximum_ms": 1778204550680,
+      "last_event_ms": 1778204550680,
+      "reached": true
+    },
+    "stats": {
+      "maximum_ms": 1778204935595,
+      "last_event_ms": 1778204935595,
+      "reached": true
+    }
+  },
+  "period_clock_labels_without_coordinate_observations": []
+}
