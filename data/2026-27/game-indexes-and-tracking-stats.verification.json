@@ -1,0 +1,42 @@
+{
+  "archive": "game-indexes-and-tracking-stats.zip",
+  "archive_bytes": 17242541,
+  "archive_sha256": "f2f7ba9718baf76d767b7df7defc02bfb2a5631de7f60ad2da1e236098cb5049",
+  "catalog": {
+    "filename": "courtsketch-catalog.json",
+    "games": 269,
+    "sha256": "e5f35328cb0367c611c95f8aff5861526ff4450ac421ecd955cefa8278dbc653",
+    "first_game_date": "2026-10-20",
+    "last_game_date": "2026-11-25"
+  },
+  "data_files": {
+    "index": {
+      "files": 269,
+      "original_json_bytes": 70019127,
+      "cached_gzip_bytes": 13993623
+    },
+    "stats": {
+      "files": 269,
+      "original_json_bytes": 36395861,
+      "cached_gzip_bytes": 6569021
+    }
+  },
+  "indexed_plays": 117594,
+  "stats_shot_rows": 46789,
+  "populated_stats_responses": 266,
+  "unavailable_stats_game_ids": [
+    "0022600006",
+    "0022600036",
+    "0022600263"
+  ],
+  "archive_members": 540,
+  "checks": {
+    "zip_crc_every_member": "passed",
+    "sha256_every_member": "passed",
+    "source_body_byte_comparison": "passed",
+    "gzip_and_json_validation": "passed",
+    "index_game_id_date_teams": "passed",
+    "available_stats_game_id_season": "passed"
+  },
+  "verified_utc": "2026-11-28T04:33:45.410585+00:00"
+}

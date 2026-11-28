@@ -1,0 +1,142 @@
+{
+  "historicalGamePulse": {
+    "season": "2025–26",
+    "rawIndexFiles": 677,
+    "positionsIndexesForGamesWithNormalizedTracking": 666,
+    "positionsInitialRequestHostTotals": {
+      "nba-cdn.cloud.easelive.tv": 666
+    },
+    "gamesPerRecordedPositionEventType": {
+      "Positions#show": 666
+    },
+    "exampleGameId": "0022500613",
+    "examplePublicNbaGameUrl": "https://www.nba.com/game/0022500613",
+    "examplePublicGameFlags": {
+      "ptAvailable": 1,
+      "ptXYZAvailable": 0
+    },
+    "sampleNormalizedFrame": {
+      "timestampMs": 1768954215192,
+      "homePlayers": 5,
+      "awayPlayers": 5,
+      "ballFields": [
+        "xyz"
+      ],
+      "allTenAndBall": true
+    },
+    "sourceArticle": "https://www.neilball.org/p/nba-released-player-tracking-data-for-2025-26-season",
+    "archive": "https://downloads.neilball.org/NBA-2025-26-Available-Tracking.zip"
+  },
+  "currentSeasonResearchQuestion": "Does a verified public NBA source serve archived player-and-ball trajectories for Memphis–Portland? The desktop trace did not contain them; this is not a conclusion about the live mobile app.",
+  "method": "Joined public NBA Blueprint shot_difficulty.shotDifficulty.ngssEventId to the saved CourtSketch field-goal play number within each game. Cross-checked shooter and period. Exact equals the same numeric value, with no rounding or unit conversion. Compared CourtSketch sd.def, sd.reach, sd.hand, sd.jump respectively with NBA defender.playerId, attributes.contestDistance, attributes.contestHeight, attributes.shotVertical. Missing fields are excluded from comparable denominators. The selected games are examples rather than a league-wide coverage estimate.",
+  "games": [
+    {
+      "gameId": "0022600146",
+      "matchup": "20261029/MEMPOR",
+      "publicBlueprintURL": "https://www.nba.com/game/mem-vs-por-0022600146/blueprint",
+      "courtSketchFieldGoalEvents": 193,
+      "courtSketchFieldGoalEventsWithShotDetail": 180,
+      "blueprintShotRecords": 178,
+      "uniqueBlueprintEventIds": 178,
+      "matchedByEventId": 178,
+      "sameShooterAndPeriod": 178,
+      "overlapWithCourtSketchShotDetail": 178,
+      "blueprintRowsWithAllFourFields": 178,
+      "blueprintRowsWithXY": 178,
+      "allFourComparable": 175,
+      "allFourExact": 155,
+      "fields": {
+        "defenderId": {
+          "comparable": 178,
+          "exact": 165
+        },
+        "contestDistance": {
+          "comparable": 178,
+          "exact": 173
+        },
+        "contestHeight": {
+          "comparable": 178,
+          "exact": 178
+        },
+        "shotVertical": {
+          "comparable": 175,
+          "exact": 173
+        }
+      },
+      "ptAvailable": 1,
+      "ptXYZAvailable": 0
+    },
+    {
+      "gameId": "0022600052",
+      "matchup": "20261124/DETORL",
+      "publicBlueprintURL": "https://www.nba.com/game/det-vs-orl-0022600052/blueprint",
+      "courtSketchFieldGoalEvents": 162,
+      "courtSketchFieldGoalEventsWithShotDetail": 160,
+      "blueprintShotRecords": 160,
+      "uniqueBlueprintEventIds": 160,
+      "matchedByEventId": 160,
+      "sameShooterAndPeriod": 160,
+      "overlapWithCourtSketchShotDetail": 160,
+      "blueprintRowsWithAllFourFields": 160,
+      "blueprintRowsWithXY": 160,
+      "allFourComparable": 160,
+      "allFourExact": 145,
+      "fields": {
+        "defenderId": {
+          "comparable": 160,
+          "exact": 145
+        },
+        "contestDistance": {
+          "comparable": 160,
+          "exact": 160
+        },
+        "contestHeight": {
+          "comparable": 160,
+          "exact": 160
+        },
+        "shotVertical": {
+          "comparable": 160,
+          "exact": 160
+        }
+      },
+      "ptAvailable": 1,
+      "ptXYZAvailable": 0
+    },
+    {
+      "gameId": "0022600142",
+      "matchup": "20261028/OKCDAL",
+      "publicBlueprintURL": "https://www.nba.com/game/okc-vs-dal-0022600142/blueprint",
+      "courtSketchFieldGoalEvents": 184,
+      "courtSketchFieldGoalEventsWithShotDetail": 0,
+      "blueprintShotRecords": 181,
+      "uniqueBlueprintEventIds": 181,
+      "matchedByEventId": 181,
+      "sameShooterAndPeriod": 181,
+      "overlapWithCourtSketchShotDetail": 0,
+      "blueprintRowsWithAllFourFields": 181,
+      "blueprintRowsWithXY": 181,
+      "allFourComparable": 0,
+      "allFourExact": 0,
+      "fields": {
+        "defenderId": {
+          "comparable": 0,
+          "exact": 0
+        },
+        "contestDistance": {
+          "comparable": 0,
+          "exact": 0
+        },
+        "contestHeight": {
+          "comparable": 0,
+          "exact": 0
+        },
+        "shotVertical": {
+          "comparable": 0,
+          "exact": 0
+        }
+      },
+      "ptAvailable": 1,
+      "ptXYZAvailable": 0
+    }
+  ]
+}
