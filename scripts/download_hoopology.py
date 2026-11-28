@@ -128,6 +128,30 @@ def source_time(action, tip):
     return round(best.timestamp()*1000)
 
 
+def final_period_count(game):
+    """A complete final line score resolves stale OT flags in the NBA game header."""
+    reported = int(game.get("period") or 0)
+    teams = [game["homeTeam"], game["awayTeam"]]
+    if any(not t.get("periods") or t.get("score") is None for t in teams):
+        return reported
+    lines = [t["periods"] for t in teams]
+    n = len(lines[0])
+    if n < 4 or any([row.get("period") for row in line] != list(range(1,n+1)) for line in lines):
+        return reported
+    if any(type(row.get("score")) is not int or row["score"] < 0 for line in lines for row in line):
+        return reported
+    final = [t["score"] for t in teams]
+    if final[0] == final[1] or final != [sum(row["score"] for row in line) for line in lines]:
+        return reported
+    totals = [0,0]
+    for p, (home,away) in enumerate(zip(*lines),1):
+        totals[0] += home["score"]
+        totals[1] += away["score"]
+        if p >= 4 and totals[0] != totals[1]:
+            return p if totals == final else reported
+    return reported
+
+
 def nba_game_info(gid, page):
     game = page["game"]
     if game["gameId"] != gid:
@@ -139,13 +163,15 @@ def nba_game_info(gid, page):
             "away": game["awayTeam"]["teamTricode"], "home": game["homeTeam"]["teamTricode"],
             "final": int(game["gameStatus"]) == 3, "periods": int(game.get("period") or 0),
             "game_period_bounds_ms": []}
-    if info["final"] and info["periods"] < 4:
-        raise ValueError("Final game has no complete period count")
+    if info["final"]:
+        info["periods"] = final_period_count(game)
+        if info["periods"] < 4:
+            raise ValueError("Final game has no complete period count")
     return info
 
 def period_timing(page, plays):
     game = page["game"]
-    periods = int(game["period"])
+    periods = final_period_count(game) if "homeTeam" in game and "awayTeam" in game else int(game["period"])
     tip = dt.datetime.fromisoformat(game["gameTimeUTC"].replace("Z","+00:00"))
     if tip.tzinfo is None:
         raise ValueError("NBA scheduled tip has no time zone")

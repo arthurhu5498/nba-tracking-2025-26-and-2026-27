@@ -17,6 +17,24 @@ BOUNDS = [{"period":p, "start_ms":150_000 + 90_000*(p-1), "end_ms":179_999 + 90_
           for p in range(1,5)]
 
 
+class OfficialPeriodTests(unittest.TestCase):
+    def test_stale_overtime_flag_and_real_overtime(self):
+        def team(line, final):
+            return {"score":final, "periods":[{"period":p,"score":s} for p,s in enumerate(line,1)]}
+        # 0022600111 was labeled Final/OT even though the game ended 131–122 in Q4.
+        game={"period":5,"homeTeam":team([22,35,45,29],131),"awayTeam":team([25,29,38,30],122)}
+        self.assertEqual(nightly.hoop.final_period_count(game),4)
+        for t in ("homeTeam","awayTeam"):
+            game[t]["periods"].append({"period":5,"score":0})
+        self.assertEqual(nightly.hoop.final_period_count(game),4)
+        game={"period":4,"homeTeam":team([20,25,25,30,9],109),"awayTeam":team([25,25,25,25,5],105)}
+        self.assertEqual(nightly.hoop.final_period_count(game),5)
+        # An incomplete line score cannot overturn the final-game header.
+        game["period"]=5
+        game["homeTeam"]["periods"].pop()
+        self.assertEqual(nightly.hoop.final_period_count(game),5)
+
+
 class Replay:
     def __init__(self, ticks=()):
         self.ticks = set(ticks)
