@@ -1,0 +1,99 @@
+{
+  "feeds": {
+    "positions": {
+      "program_id": "companion-0022500806-positions",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "companion-0022500806-positions",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 1818
+      },
+      "retrieved_at_utc": "2026-10-30T00:00:25.105666+00:00",
+      "after": {
+        "program_id": "companion-0022500806-positions",
+        "checked_at_utc": "2026-10-30T00:00:25.585070+00:00",
+        "origins": [
+          {
+            "base": "https://nba-cdn.cloud.easelive.tv/api",
+            "timestamp_ms": 1771643383827,
+            "error": null
+          },
+          {
+            "base": "https://nba.cloud.easelive.tv/api",
+            "timestamp_ms": 1771643383827,
+            "error": null
+          }
+        ]
+      },
+      "source_max_timestamp_ms": 1771643383827,
+      "last_event_timestamp_ms": 1771643383827,
+      "events": 1818,
+      "sha256": "53b8ebc9a1c46eb38234dbe31efc43b8e9f1fa78739a0c6ab9e4d3db4916f464",
+      "watermark_reached": true,
+      "event_types": {
+        "Positions#show": 1818
+      }
+    },
+    "companion": {
+      "program_id": "companion-0022500806",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "companion-0022500806",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 563
+      },
+      "retrieved_at_utc": "2026-10-30T00:00:21.891284+00:00",
+      "after": {
+        "program_id": "companion-0022500806",
+        "checked_at_utc": "2026-10-30T00:00:21.891284+00:00",
+        "timestamp_ms": 1771643238932,
+        "base": "https://nba-cdn.cloud.easelive.tv/api"
+      },
+      "source_max_timestamp_ms": 1771643238932,
+      "last_event_timestamp_ms": 1771643238932,
+      "events": 563,
+      "sha256": "2f85b8b61702926f237a8cf30a91aa1de5540a47c537661b1b931f61d56ff492",
+      "watermark_reached": true,
+      "event_types": {
+        "OnCourt#show": 42,
+        "Time#show": 401,
+        "Alert#show": 120
+      }
+    },
+    "stats": {
+      "program_id": "0022500806",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "0022500806",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 77
+      },
+      "retrieved_at_utc": "2026-10-30T00:00:21.663226+00:00",
+      "after": {
+        "program_id": "0022500806",
+        "checked_at_utc": "2026-10-30T00:00:21.663226+00:00",
+        "timestamp_ms": 1771643129000,
+        "base": "https://nba-cdn.cloud.easelive.tv/api"
+      },
+      "source_max_timestamp_ms": 1771643129000,
+      "last_event_timestamp_ms": 1771643129000,
+      "events": 77,
+      "sha256": "5db8c181eefafe3b46338a4fed3d10de2cd3221e87e09c1525342b51c0c0cf49",
+      "watermark_reached": true,
+      "event_types": {
+        "Alert#show": 76,
+        "DisableStats#show": 1
+      }
+    }
+  },
+  "downloaded_at_utc": "2026-10-30T00:00:25.589072+00:00"
+}
