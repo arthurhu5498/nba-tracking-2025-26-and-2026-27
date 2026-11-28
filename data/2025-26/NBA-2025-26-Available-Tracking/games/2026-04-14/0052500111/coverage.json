@@ -1,0 +1,84 @@
+{
+  "schema_version": "nba-gamepulse-tracking/1.0",
+  "game_id": "0052500111",
+  "all_published_events_retrieved": true,
+  "source_max_timestamp_ms": 1776219915387,
+  "last_event_timestamp_ms": 1776219915387,
+  "first_frame_utc": "2026-04-14T23:31:32.687Z",
+  "last_frame_utc": "2026-04-15T02:25:15.387Z",
+  "frames": 33182,
+  "frames_with_positions": 28202,
+  "frames_with_ball": 25211,
+  "frames_with_all_ten_and_ball": 12926,
+  "source_interpolated_frames": 2,
+  "unmatched_player_observations": 0,
+  "source_frame_fragments": 33182,
+  "empty_source_frames": 4980,
+  "same_timestamp_fragments_merged": 0,
+  "invalid_source_frames": 0,
+  "invalid_entity_positions": 0,
+  "median_keyframe_interval_ms": 200,
+  "frames_by_period_or_phase": {
+    "pregame": 659,
+    "1": 7006,
+    "interval": 945,
+    "2": 6675,
+    "3": 5665,
+    "4": 8274,
+    "5": 3958
+  },
+  "nonempty_frames_by_period_or_phase": {
+    "pregame": 0,
+    "1": 6469,
+    "interval": 3,
+    "2": 6164,
+    "3": 5006,
+    "4": 7206,
+    "5": 3354
+  },
+  "periods_without_coordinate_observations": [],
+  "timestamp_gaps_over_1s": [
+    {
+      "from_ms": 1776213646427,
+      "to_ms": 1776214413633,
+      "duration_ms": 767206
+    },
+    {
+      "from_ms": 1776219910385,
+      "to_ms": 1776219912886,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1776219912886,
+      "to_ms": 1776219915387,
+      "duration_ms": 2501
+    }
+  ],
+  "notes": [
+    "This reports the published Game Pulse keyframes, not full-rate Hawk-Eye data.",
+    "Missing positions remain missing; no temporal player or ball interpolation is performed.",
+    "All published events retrieved does not imply every player is observed in every frame.",
+    "Game/shot clocks are interpolated only while the source says their clocks are running.",
+    "A period without labeled coordinate observations can result from missing companion clock labels; it does not alone establish missing movement data.",
+    "Complete refers to all retained events returned by the public history route through its independently observed watermark, not guaranteed complete tracking of the game.",
+    "Raw source data is in inches; normalized tracking.jsonl.gz is in feet with original axes."
+  ],
+  "source_watermarks": {
+    "positions": {
+      "maximum_ms": 1776219915387,
+      "last_event_ms": 1776219915387,
+      "reached": true
+    },
+    "companion": {
+      "maximum_ms": 1776219950000,
+      "last_event_ms": 1776219950000,
+      "reached": true
+    },
+    "stats": {
+      "maximum_ms": 1776219929106,
+      "last_event_ms": 1776219929106,
+      "reached": true
+    }
+  },
+  "period_clock_labels_without_coordinate_observations": []
+}

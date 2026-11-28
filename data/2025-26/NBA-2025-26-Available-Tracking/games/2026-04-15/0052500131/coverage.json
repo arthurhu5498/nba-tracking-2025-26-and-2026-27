@@ -1,0 +1,92 @@
+{
+  "schema_version": "nba-gamepulse-tracking/1.0",
+  "game_id": "0052500131",
+  "all_published_events_retrieved": true,
+  "source_max_timestamp_ms": 1776314981344,
+  "last_event_timestamp_ms": 1776314981344,
+  "first_frame_utc": "2026-04-16T02:10:04.983Z",
+  "last_frame_utc": "2026-04-16T04:49:41.344Z",
+  "frames": 32239,
+  "frames_with_positions": 28344,
+  "frames_with_ball": 24373,
+  "frames_with_all_ten_and_ball": 11217,
+  "source_interpolated_frames": 4,
+  "unmatched_player_observations": 0,
+  "source_frame_fragments": 32239,
+  "empty_source_frames": 3895,
+  "same_timestamp_fragments_merged": 0,
+  "invalid_source_frames": 0,
+  "invalid_entity_positions": 0,
+  "median_keyframe_interval_ms": 200.0,
+  "frames_by_period_or_phase": {
+    "pregame": 542,
+    "1": 6451,
+    "interval": 741,
+    "2": 7991,
+    "3": 7373,
+    "4": 9141
+  },
+  "nonempty_frames_by_period_or_phase": {
+    "pregame": 0,
+    "1": 5922,
+    "interval": 3,
+    "2": 7370,
+    "3": 6833,
+    "4": 8216
+  },
+  "periods_without_coordinate_observations": [],
+  "timestamp_gaps_over_1s": [
+    {
+      "from_ms": 1776309662888,
+      "to_ms": 1776310420864,
+      "duration_ms": 757976
+    },
+    {
+      "from_ms": 1776314971342,
+      "to_ms": 1776314973843,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1776314973843,
+      "to_ms": 1776314976344,
+      "duration_ms": 2501
+    },
+    {
+      "from_ms": 1776314976344,
+      "to_ms": 1776314978844,
+      "duration_ms": 2500
+    },
+    {
+      "from_ms": 1776314978844,
+      "to_ms": 1776314981344,
+      "duration_ms": 2500
+    }
+  ],
+  "notes": [
+    "This reports the published Game Pulse keyframes, not full-rate Hawk-Eye data.",
+    "Missing positions remain missing; no temporal player or ball interpolation is performed.",
+    "All published events retrieved does not imply every player is observed in every frame.",
+    "Game/shot clocks are interpolated only while the source says their clocks are running.",
+    "A period without labeled coordinate observations can result from missing companion clock labels; it does not alone establish missing movement data.",
+    "Complete refers to all retained events returned by the public history route through its independently observed watermark, not guaranteed complete tracking of the game.",
+    "Raw source data is in inches; normalized tracking.jsonl.gz is in feet with original axes."
+  ],
+  "source_watermarks": {
+    "positions": {
+      "maximum_ms": 1776314981344,
+      "last_event_ms": 1776314981344,
+      "reached": true
+    },
+    "companion": {
+      "maximum_ms": 1776315490000,
+      "last_event_ms": 1776315490000,
+      "reached": true
+    },
+    "stats": {
+      "maximum_ms": 1776315072613,
+      "last_event_ms": 1776315072613,
+      "reached": true
+    }
+  },
+  "period_clock_labels_without_coordinate_observations": []
+}
