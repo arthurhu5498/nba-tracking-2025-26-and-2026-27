@@ -34,6 +34,9 @@ class Client:
     def __init__(self):
         self.next_request = 0
 
+    def on_http_error(self, url, error):
+        """Called before retrying. A scheduled collector may defer source-wide limits."""
+
     def get(self, url, *, html=False, allow_404=False):
         """Space requests, retry transient errors, and honor Retry-After."""
         for attempt in range(5):
@@ -49,6 +52,7 @@ class Client:
                         body = gzip.decompress(body)
                     return 200, body if html else json.loads(body)
             except urllib.error.HTTPError as err:
+                self.on_http_error(url, err)
                 if allow_404 and err.code == 404:
                     raw = err.read()
                     if err.headers.get("Content-Encoding") == "gzip":
@@ -98,8 +102,10 @@ def selected_games(client, start, end):
         games = [c["cardData"] for m in modules for c in m.get("cards", [])
                  if c.get("cardData", {}).get("gameId")]
         count = page.get("allGamesInCurrentYear", {}).get(str(start.year), {}).get(day)
-        if not games and count:
-            raise ValueError("NBA lists games but the daily schedule feed has no game cards: " + day)
+        if not games and count != 0:
+            raise ValueError("NBA has not confirmed an empty daily schedule: " + day)
+        if type(count) is int and len({g["gameId"] for g in games}) < count:
+            raise ValueError("NBA returned fewer game cards than its daily schedule count: " + day)
         ids.extend(str(g["gameId"]) for g in games if str(g["gameId"]).startswith("00"))
         start += dt.timedelta(days=1)
     return list(dict.fromkeys(ids))
@@ -122,8 +128,7 @@ def source_time(action, tip):
     return round(best.timestamp()*1000)
 
 
-def game_info(client, gid):
-    page = client.nba("/game/" + gid + "/play-by-play")
+def nba_game_info(gid, page):
     game = page["game"]
     if game["gameId"] != gid:
         raise ValueError("NBA returned a different game")
@@ -132,20 +137,15 @@ def game_info(client, gid):
     year = next(y for y in range(doy.year-2, doy.year+1) if y % 100 == yr)
     info = {"game_id": gid, "date": doy.isoformat(), "season": f"{year}-{(year+1)%100:02}",
             "away": game["awayTeam"]["teamTricode"], "home": game["homeTeam"]["teamTricode"],
-            "final": int(game["gameStatus"]) == 3}
-    if not info["final"]:
-        return info
-    _, result = client.hoop("play-replay", {"check": 1, "gameIds": gid})
-    flag = result["tracking"][gid]
-    if not isinstance(flag, bool):
-        raise ValueError("Unexpected tracking eligibility")
-    info["available"] = flag
-    if not flag:
-        return info
-
-    periods = int(game["period"])
-    if periods < 4:
+            "final": int(game["gameStatus"]) == 3, "periods": int(game.get("period") or 0),
+            "game_period_bounds_ms": []}
+    if info["final"] and info["periods"] < 4:
         raise ValueError("Final game has no complete period count")
+    return info
+
+def period_timing(page, plays):
+    game = page["game"]
+    periods = int(game["period"])
     tip = dt.datetime.fromisoformat(game["gameTimeUTC"].replace("Z","+00:00"))
     if tip.tzinfo is None:
         raise ValueError("NBA scheduled tip has no time zone")
@@ -162,8 +162,6 @@ def game_info(client, gid):
                 # A start reported only to the minute may occur up to 59.999s later.
                 inside = stamp + (59_999 if coarse and key[1] == "start" else 0)
                 official_interior.setdefault(key, []).append(inside)
-    _, data = client.hoop("game-pbp", {"gameId": gid}, allow_404=True)
-    plays = [p for p in data.get("plays", []) if type(p.get("at")) is int]
     replay_periods = {}
     live_events = {}
     for play in plays:
@@ -177,11 +175,6 @@ def game_info(client, gid):
             live_events.setdefault(p, []).append(play["at"])
     starts = boundaries.get((1, "start"), [])
     finishes = boundaries.get((periods, "end"), [])
-    if not starts or not finishes or max(finishes) <= min(starts):
-        raise ValueError("Public play-by-play has no valid start/final-buzzer timestamps; retry later")
-    stamps = [p["at"] for p in plays]
-    start = min(round(tip.timestamp()*1000), *starts, *stamps)
-    finish = max([*finishes, *stamps])
     inside = []
     for p in range(1,periods+1):
         # Prefer exact replay period markers. Observed play times bound a safe
@@ -194,10 +187,39 @@ def game_info(client, gid):
         upper = min(closing) if closing else max(plays_in_period, default=None)
         if lower is not None and upper is not None and lower <= upper:
             inside.append({"period":p, "start_ms":lower, "end_ms":upper})
-    info.update(range_start_ms=(start-PAD)//STEP*STEP,
-                range_end_exclusive_ms=((finish+PAD+STEP-1)//STEP)*STEP,
-                final_buzzer_ms=max(finishes), periods=periods,
-                game_period_bounds_ms=inside)
+    timing = {"game_period_bounds_ms": inside}
+    if starts and finishes and max(finishes) > min(starts):
+        stamps = [p["at"] for p in plays]
+        start = min(round(tip.timestamp()*1000), *starts, *stamps)
+        finish = max([*finishes, *stamps])
+        timing.update(range_start_ms=(start-PAD)//STEP*STEP,
+                      range_end_exclusive_ms=((finish+PAD+STEP-1)//STEP)*STEP,
+                      final_buzzer_ms=max(finishes))
+    return timing
+
+
+def available(client, gid):
+    _, result = client.hoop("play-replay", {"check": 1, "gameIds": gid})
+    flag = result["tracking"][gid]
+    if not isinstance(flag, bool):
+        raise ValueError("Unexpected tracking eligibility")
+    return flag
+
+
+def hoop_plays(client, gid):
+    _, data = client.hoop("game-pbp", {"gameId": gid}, allow_404=True)
+    return [p for p in data.get("plays", []) if type(p.get("at")) is int]
+
+
+def game_info(client, gid):
+    page = client.nba("/game/" + gid + "/play-by-play")
+    info = nba_game_info(gid, page)
+    if info["final"]:
+        info["available"] = available(client, gid)
+        if info["available"]:
+            info.update(period_timing(page, hoop_plays(client, gid)))
+            if "final_buzzer_ms" not in info:
+                raise ValueError("Public play-by-play has no valid start/final-buzzer timestamps; retry later")
     return info
 
 
@@ -251,7 +273,7 @@ def validate_window(code, response, lo):
             min(paired,default=None),max(paired,default=None))
 
 
-def fetch_archive(client, info, output, checkpoint):
+def fetch_archive(client, info, output, checkpoint, *, accept_partial=False):
     """A committed SQLite row is a resumable 30-second window."""
     gid = info["game_id"]
     low, high = info["range_start_ms"], info["range_end_exclusive_ms"]
@@ -293,7 +315,7 @@ def fetch_archive(client, info, output, checkpoint):
                 db.execute("DELETE FROM w")
             return "pending: no paired player and ball coordinates within a game period; rerun later"
         both_ends = bool(per_period.get(1) and per_period.get(info["periods"]))
-        if not both_ends and time.time()*1000-info["final_buzzer_ms"] < 3*3600_000:
+        if not accept_partial and not both_ends and time.time()*1000-info["final_buzzer_ms"] < 3*3600_000:
             with db:
                 db.execute("DELETE FROM w")
             return "pending: newly finished replay lacks first- or final-period coverage; rerun later"

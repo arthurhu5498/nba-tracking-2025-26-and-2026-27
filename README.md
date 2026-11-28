@@ -30,6 +30,18 @@ Each line printed is a timestamp, a ball position and the positions of identifie
 
 ## Download more games
 
+### Nightly updates
+
+The [nightly GitHub Actions job](https://github.com/arthurhu5498/nba-tracking-2025-26-and-2026-27/actions/workflows/nightly-tracking.yml) runs at **4:17 a.m. America/Chicago** on the default branch. Open the workflow and select **Run workflow** for a manual run. Successful downloads are committed directly to this repository.
+
+Each run checks the three most recent NBA schedule dates through yesterday, catches up on missed dates, and revisits the [pending game list](data/nightly-tracking.json). Once the NBA marks a game final, the job tries Hoopology first. A quarter or overtime period counts as observed when at least one timestamp inside that period has numeric XY for both the ball and an identified player. A covered quarter can still contain gaps.
+
+CourtSketch is checked only for periods still missing after Hoopology. Each source keeps its own files. Additional Hoopology periods live in `data/<season>/hoopology-periods/<game>/` and CourtSketch periods in `data/<season>/courtsketch-periods/<game>/`. Use the corresponding source in `scripts/read_frames.py` to read its full-game file and supplements chronologically. Prefer Hoopology for periods observed in both sources when combining the two.
+
+The queue retains unresolved periods until they are covered, including games older than three days. If a provider imposes a cooldown, the job keeps completed quarters, saves unfinished downloads when possible, and retries later. An upstream error can mark a run as failed even when other games were successfully committed. The [starting inventory](data/2026-27/nightly-baseline.json) records quarter coverage for the 281 games through November 27, 2026. The nightly state records subsequent completions and remaining gaps.
+
+### Manual downloads
+
 For future games, start with a Hoopology date. The first command below checks the NBA schedule and prints the status. The second collects finished games with a published replay. Replace the dates for a different slate or range. Rerun after the final buzzer if a game is pending.
 
 ```sh

@@ -1,0 +1,76 @@
+name: Nightly NBA tracking
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+      timezone: America/Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-nba-tracking
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Check out scripts and the tracking inventory
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/
+            /.gitignore
+            /.gitattributes
+            /data/2026-27/nightly-baseline.json
+            /data/nightly-tracking.json
+
+      - name: Test collection and retry rules
+        run: python3 -m unittest discover -s tests
+
+      - name: Restore unfinished downloads
+        id: restore
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: data/.download-cache
+          key: tracking-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tracking-checkpoints-v1-
+
+      - name: Collect finished games and retry missing periods
+        id: collect
+        timeout-minutes: 105
+        run: python3 -u scripts/nightly_tracking.py --hydrate-tracked --max-minutes 85
+
+      - name: Commit verified game files and retry queue
+        if: always() && !cancelled() && steps.collect.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f data/nightly-tracking.json ]]; then exit 1; fi
+          git add --sparse --ignore-removal -- data/
+          if git diff --cached --quiet; then
+            echo "Archive is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update NBA tracking archive and missing periods"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch --no-tags --filter=blob:none origin main
+            git rebase FETCH_HEAD
+          done
+          exit 1
+
+      - name: Save unfinished downloads for the next run
+        if: always() && !cancelled() && steps.collect.outcome != 'skipped' && hashFiles('data/.download-cache/**/*') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: data/.download-cache
+          key: tracking-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}

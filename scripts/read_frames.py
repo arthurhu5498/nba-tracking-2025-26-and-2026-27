@@ -1,8 +1,11 @@
 """Print observed player/ball positions from one archived game in feet."""
 import argparse
 import gzip
+import heapq
+from itertools import groupby
 import json
 import math
+from operator import itemgetter
 from pathlib import Path
 import re
 import sys
@@ -28,11 +31,36 @@ def hoopology(path):
 
 def courtsketch(path):
     with zipfile.ZipFile(path) as game:
-        members = sorted(n for n in game.namelist() if n.startswith("frames/") and n.endswith(".json"))
+        members = sorted((n for n in game.namelist() if n.startswith("frames/") and n.endswith(".json")),
+                         key=lambda n: int(Path(n).stem.split("-")[0]))
         for member in members:
             frames = json.loads(game.read(member))
             for row,t in enumerate(frames["t"]):
                 yield t,frames["ball"][row],{gid:pts[row] for gid,pts in frames["players"].items()},12
+
+
+def source_moments(season, gid, source):
+    """Read regular and supplemental archives for the chosen provider as one timeline."""
+    if source == "hoopology":
+        regular = season / "hoopology" / (gid + ".windows.jsonl.gz")
+        pattern, reader = "Q*.windows.jsonl.gz", hoopology
+    else:
+        regular = season / "games" / (gid + ".zip")
+        pattern, reader = "Q*.zip", courtsketch
+    supplements = sorted((season / (source + "-periods") / gid).glob(pattern))
+    paths = ([regular] if regular.is_file() else []) + supplements
+    if not paths:
+        raise ValueError(f"No {source} tracking files for game {gid}")
+    timestamp = itemgetter(0)
+    ordered = heapq.merge(*(reader(path) for path in paths), key=timestamp)
+    for _, frames in groupby(ordered, key=timestamp):
+        # Prefer an original paired frame if available. An empty base frame
+        # must not shadow the usable supplement for that same timestamp.
+        for frame in frames:
+            _, ball, players, _ = frame
+            if pair(ball) and any(pid.isdecimal() and pair(pos) for pid,pos in players.items()):
+                yield frame
+                break
 
 
 def neil_rows(source):
@@ -74,12 +102,7 @@ def main():
         parser.error("Supply a ten-digit game ID and a positive count.")
     year=2000+int(args.game[3:5])
     season=args.data_dir/f"{year}-{(year+1)%100:02d}"
-    if args.source=="hoopology":
-        moments=hoopology(season/"hoopology"/(args.game+".windows.jsonl.gz"))
-    elif args.source=="courtsketch":
-        moments=courtsketch(season/"games"/(args.game+".zip"))
-    else:
-        moments=neil(season,args.game)
+    moments = neil(season,args.game) if args.source == "neil" else source_moments(season,args.game,args.source)
     shown=0
     for t,ball,raw,scale in moments:
         if not pair(ball):continue

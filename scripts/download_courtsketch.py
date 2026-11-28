@@ -27,6 +27,10 @@ class Unavailable(Exception):
     """The game has no published frame index or no usable coordinates."""
 
 
+class Cooldown(Exception):
+    """A caller with a short wait budget should resume after the saved cooldown."""
+
+
 def season_for(gid):
     year = int(gid[3:5])
     first = 1900 + year if year >= 46 else 2000 + year
@@ -67,17 +71,21 @@ def single_writer(directory):
 
 
 class Client:
-    def __init__(self, cache):
+    def __init__(self, cache, *, max_wait=None):
         self.hold_file = cache / "retry-after.txt"
         self.next_start = 0.0
         self.hold_until = float(self.hold_file.read_text()) if self.hold_file.exists() else 0.0
+        self.max_wait = max_wait
 
     def fetch(self, route):
         nba_page = route.startswith("https://www.nba.com/")
         url = route if nba_page else BASE + route
         accept = "text/html" if nba_page else "application/json"
         for attempt in range(6):
-            time.sleep(max(0, self.next_start - time.monotonic(), self.hold_until - time.time()))
+            wait = max(0, self.next_start - time.monotonic(), self.hold_until - time.time())
+            if self.max_wait is not None and wait > self.max_wait:
+                raise Cooldown(f"Source cooldown until {self.hold_until:.0f} UTC (Unix seconds).")
+            time.sleep(wait)
             self.next_start = time.monotonic() + 1
             req = Request(url, headers={"Accept": accept, "Accept-Encoding": "gzip",
                                                   "User-Agent": "NBA-tracking-archive/1.0"})
@@ -103,6 +111,8 @@ class Client:
                 temp.replace(self.hold_file)
                 when = datetime.fromtimestamp(self.hold_until,timezone.utc).isoformat(timespec="seconds")
                 print(f"HTTP {exc.code}. Next eligible request at {when}.",file=sys.stderr,flush=True)
+                if self.max_wait is not None and (exc.code == 429 or delay > self.max_wait):
+                    raise Cooldown(f"HTTP {exc.code}; retry after {when}.") from exc
                 if attempt == 5:
                     raise
             except (URLError, OSError, EOFError):
