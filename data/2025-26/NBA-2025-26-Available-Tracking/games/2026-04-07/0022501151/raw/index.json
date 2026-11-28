@@ -1,0 +1,145 @@
+{
+  "feeds": {
+    "positions": {
+      "program_id": "companion-0022501151-positions",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "companion-0022501151-positions",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 1650
+      },
+      "retrieved_at_utc": "2026-10-30T00:30:23.394388+00:00",
+      "after": {
+        "program_id": "companion-0022501151-positions",
+        "checked_at_utc": "2026-10-30T00:30:23.869430+00:00",
+        "origins": [
+          {
+            "base": "https://nba-cdn.cloud.easelive.tv/api",
+            "timestamp_ms": 1775613184981,
+            "error": null
+          },
+          {
+            "base": "https://nba.cloud.easelive.tv/api",
+            "timestamp_ms": 1775613184981,
+            "error": null
+          }
+        ]
+      },
+      "source_max_timestamp_ms": 1775613184981,
+      "last_event_timestamp_ms": 1775613184981,
+      "events": 1650,
+      "sha256": "4f4d05bc06685a3a8040d90bab35719768dbcc2822e02251d92af8be144a07e5",
+      "watermark_reached": true,
+      "event_types": {
+        "Positions#show": 1650
+      }
+    },
+    "companion": {
+      "program_id": "companion-0022501151",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "companion-0022501151",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 539
+      },
+      "retrieved_at_utc": "2026-10-30T00:30:18.511904+00:00",
+      "after": {
+        "program_id": "companion-0022501151",
+        "checked_at_utc": "2026-10-30T00:30:18.511904+00:00",
+        "timestamp_ms": 1775613141654,
+        "base": "https://nba-cdn.cloud.easelive.tv/api"
+      },
+      "source_max_timestamp_ms": 1775613141654,
+      "last_event_timestamp_ms": 1775613141654,
+      "events": 539,
+      "sha256": "ca90d3dbfcc9a84c41596d269508a48fe4543e0946456944c5f88801b287f1f1",
+      "watermark_reached": true,
+      "event_types": {
+        "CourtMeta#show": 1,
+        "OnCourt#show": 44,
+        "Time#show": 418,
+        "Alert#show": 76
+      }
+    },
+    "stats": {
+      "program_id": "0022501151",
+      "before": {
+        "note": "Closed-season watermark checked after history retrieval."
+      },
+      "initial_request": {
+        "program_id": "0022501151",
+        "range_ms": null,
+        "base": "https://nba-cdn.cloud.easelive.tv/api",
+        "events": 6497
+      },
+      "retrieved_at_utc": "2026-10-30T00:30:19.103970+00:00",
+      "after": {
+        "program_id": "0022501151",
+        "checked_at_utc": "2026-10-30T00:30:19.103970+00:00",
+        "timestamp_ms": 1775613290700,
+        "base": "https://nba-cdn.cloud.easelive.tv/api"
+      },
+      "source_max_timestamp_ms": 1775613290700,
+      "last_event_timestamp_ms": 1775613290700,
+      "events": 6497,
+      "sha256": "60bcc669b6f855c03ccffb382c501e2a9c670bfd8c8b65652e68cc59d01fbdd2",
+      "watermark_reached": true,
+      "event_types": {
+        "Clock#show": 192,
+        "GameInfo#show": 1,
+        "Meta#show": 1,
+        "Teams#show": 4,
+        "PlayerProfile#show": 1,
+        "Scoreboard#show": 164,
+        "Lineup#show": 39,
+        "PlayerStats1627742#show": 251,
+        "PlayerStats1630193#show": 151,
+        "TeamStats#show": 521,
+        "PlayerStats1627751#show": 224,
+        "PlayerStats1630567#show": 268,
+        "PlayerStats1642419#show": 43,
+        "PlayerStats1629628#show": 269,
+        "PlayerStats1641711#show": 41,
+        "PlayerStats1631218#show": 39,
+        "PlayerStats1628389#show": 302,
+        "PlayerStats202066#show": 2,
+        "PlayerStats1642266#show": 235,
+        "PlayerStats1642867#show": 177,
+        "PlayerStats1630639#show": 42,
+        "PlayerStats1642066#show": 42,
+        "PlayerStats1630558#show": 208,
+        "PlayerStats1631323#show": 5,
+        "PlayerStats1630572#show": 194,
+        "PlayerStats1642935#show": 1,
+        "PlayerStats1642918#show": 1,
+        "PlayerStats1642367#show": 37,
+        "PlayerStats1642857#show": 132,
+        "PlayerStats1642884#show": 39,
+        "PlayerStats1642615#show": 1,
+        "PlayerStats203952#show": 264,
+        "PlayerStats1642347#show": 202,
+        "PlayerStats1629639#show": 240,
+        "PlayerStats1641796#show": 228,
+        "PlayerStats1642352#show": 40,
+        "PlayerStats1630696#show": 2,
+        "PlayerStats1626179#show": 1,
+        "PlayerStats1631170#show": 239,
+        "PlayerStats1631107#show": 1,
+        "PlayerStats1631211#show": 38,
+        "PlayerStats1642276#show": 159,
+        "PlayerStats1626181#show": 210,
+        "PlayerStats1642443#show": 1,
+        "ShotClock#show": 368,
+        "PlayByPlay#show": 837,
+        "Alert#show": 40
+      }
+    }
+  },
+  "downloaded_at_utc": "2026-10-30T00:30:23.874431+00:00"
+}
