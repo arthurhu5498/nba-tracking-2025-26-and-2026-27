@@ -1,0 +1,72 @@
+{
+  "schema_version": "nba-gamepulse-tracking/1.0",
+  "game_id": "0022501099",
+  "all_published_events_retrieved": true,
+  "source_max_timestamp_ms": 1775008185444,
+  "last_event_timestamp_ms": 1775008185444,
+  "first_frame_utc": "2026-03-31T23:02:32.562Z",
+  "last_frame_utc": "2026-04-01T01:49:50.244Z",
+  "frames": 36122,
+  "frames_with_positions": 32721,
+  "frames_with_ball": 32540,
+  "frames_with_all_ten_and_ball": 30243,
+  "source_interpolated_frames": 0,
+  "unmatched_player_observations": 0,
+  "source_frame_fragments": 36122,
+  "empty_source_frames": 3401,
+  "same_timestamp_fragments_merged": 0,
+  "invalid_source_frames": 0,
+  "invalid_entity_positions": 0,
+  "median_keyframe_interval_ms": 200,
+  "frames_by_period_or_phase": {
+    "pregame": 615,
+    "1": 7822,
+    "interval": 574,
+    "2": 10701,
+    "3": 8063,
+    "4": 8347
+  },
+  "nonempty_frames_by_period_or_phase": {
+    "pregame": 0,
+    "1": 7408,
+    "interval": 2,
+    "2": 10145,
+    "3": 7651,
+    "4": 7515
+  },
+  "periods_without_coordinate_observations": [],
+  "timestamp_gaps_over_1s": [
+    {
+      "from_ms": 1775003135790,
+      "to_ms": 1775003882885,
+      "duration_ms": 747095
+    }
+  ],
+  "notes": [
+    "This reports the published Game Pulse keyframes, not full-rate Hawk-Eye data.",
+    "Missing positions remain missing; no temporal player or ball interpolation is performed.",
+    "All published events retrieved does not imply every player is observed in every frame.",
+    "Game/shot clocks are interpolated only while the source says their clocks are running.",
+    "A period without labeled coordinate observations can result from missing companion clock labels; it does not alone establish missing movement data.",
+    "Complete refers to all retained events returned by the public history route through its independently observed watermark, not guaranteed complete tracking of the game.",
+    "Raw source data is in inches; normalized tracking.jsonl.gz is in feet with original axes."
+  ],
+  "source_watermarks": {
+    "positions": {
+      "maximum_ms": 1775008185444,
+      "last_event_ms": 1775008185444,
+      "reached": true
+    },
+    "companion": {
+      "maximum_ms": 1775008161000,
+      "last_event_ms": 1775008161000,
+      "reached": true
+    },
+    "stats": {
+      "maximum_ms": 1775008173500,
+      "last_event_ms": 1775008173500,
+      "reached": true
+    }
+  },
+  "period_clock_labels_without_coordinate_observations": []
+}
