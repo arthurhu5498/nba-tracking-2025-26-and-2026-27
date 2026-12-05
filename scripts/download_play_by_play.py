@@ -38,7 +38,7 @@ def download(game_id, data_dir):
     folder.mkdir(parents=True, exist_ok=True)
     doc = {"gameId":game_id, "sourceUrl":url, "dataType":"NBA event-level play-by-play",
            "retrievedUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(), "actions":actions}
-    with tempfile.NamedTemporaryFile(mode="w", dir=folder, delete=False, suffix=".part", encoding="utf-8") as handle:
+    with tempfile.NamedTemporaryFile(mode="w", dir=folder, delete=False, suffix=".part", encoding="utf-8", newline="\n") as handle:
         temp = Path(handle.name)
         try:
             json.dump(doc, handle, ensure_ascii=False, separators=(",", ":"))

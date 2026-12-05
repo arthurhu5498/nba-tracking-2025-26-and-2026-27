@@ -29,6 +29,7 @@ jobs:
             /.gitignore
             /.gitattributes
             /data/2026-27/nightly-baseline.json
+            /data/2026-27/current-coverage.md
             /data/nightly-tracking.json
 
       - name: Test collection and retry rules
@@ -53,6 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ ! -f data/nightly-tracking.json ]]; then exit 1; fi
+          python3 scripts/summarize_coverage.py
           git add --sparse --ignore-removal -- data/
           if git diff --cached --quiet; then
             echo "Archive is up to date."

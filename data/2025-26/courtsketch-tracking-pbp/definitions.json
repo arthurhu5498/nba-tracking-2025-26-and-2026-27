@@ -1,0 +1,130 @@
+{
+  "source": {
+    "url": "https://www.courtsketch.com/tracking-pbp",
+    "retrieved_utc": "2026-12-05T21:06:01+00:00",
+    "sha256": "119b318c0529699ae1cc4484d8ffb1cd79353744ab79ef86b6da648f81a52f92"
+  },
+  "exported_at": "2026-12-05T15:33:15+00:00",
+  "credit": "Data: NBA (NBA.com player tracking and play-by-play). Derived measures by CourtSketch; not affiliated with or endorsed by the NBA.",
+  "set": {
+    "coverage": "Games from 2026-01-19 on only (586 of 1,230): the saved tracking starts that day. That season's feed has no last-touch data, so touches are inferred from positions.",
+    "crash_curve": {
+      "2PA": [
+        {
+          "crash": 0,
+          "n": 5896,
+          "oreb": 0.1917
+        },
+        {
+          "crash": 1,
+          "n": 11382,
+          "oreb": 0.3501
+        },
+        {
+          "crash": 2,
+          "n": 2686,
+          "oreb": 0.4769
+        },
+        {
+          "crash": 3,
+          "n": 172,
+          "oreb": 0.5581
+        }
+      ],
+      "3PA": [
+        {
+          "crash": 0,
+          "n": 6175,
+          "oreb": 0.144
+        },
+        {
+          "crash": 1,
+          "n": 10996,
+          "oreb": 0.2732
+        },
+        {
+          "crash": 2,
+          "n": 4250,
+          "oreb": 0.3875
+        },
+        {
+          "crash": 3,
+          "n": 579,
+          "oreb": 0.4819
+        }
+      ]
+    },
+    "games": 586,
+    "label": "2025-26 Regular Season (from Jan 19)",
+    "last_date": "2026-04-12",
+    "nba_xfg_share": 0.0,
+    "players": 548,
+    "possessions": 116151,
+    "season": "2025-26",
+    "season_type": "RS",
+    "set": "00225",
+    "shots": 104008,
+    "shots_tracked": 85625,
+    "teams": 30,
+    "touches": "inferred",
+    "touches_feed_games": 0,
+    "touches_inferred_games": 586
+  },
+  "fields": {
+    "adv_n / adv_plus / adv_plus_pts": "possessions with a measured half-court crossing (all ten dots): attackers level with or ahead of the ball (or 6 ft behind) minus defenders goal-side of it; +1 or more; their points",
+    "att_frames / att_gap": "off-ball attention (an estimate): settled off-ball frames, and the league's nearest-defender distance at his spots (frozen cells, meta attention_cells) minus his, summed (ft x frames)",
+    "beyond_arc_sum / in_paint_sum / n_spacing": "off-ball attackers beyond the 3-point line / in the paint at the release, summed over shots with all four tracked",
+    "bm_n / passes_sum / reversals_sum / top_share_sum": "possessions with a held touch: passes, side-to-side reversals, and the top player's share of the hold",
+    "c_closing_* / c_set_*": "contested shots (closest defender under 4 ft) with the defender still closing / set",
+    "close_n / closing_n": "tracked shots with the closing speed measured / with the closest defender still closing at 4+ ft/s over the last 0.4 s",
+    "contested": "tracked shots with the closest defender within 4 ft (very tight + tight)",
+    "cross_n / cross_s_median": "possessions starting in the backcourt (not period starts): game seconds to cross half court",
+    "def_contests / def_rim_contests": "tracked shots (at the rim: under 4 ft) where he was the closest defender to the shooter at the release; _fgm / _fg3m made",
+    "dj_n / dj_xloc / dj_xpts": "his jumper contests (tracked shots outside the rim zone where he was the closest defender at the release, with a zone x openness cell) and their location and zone x openness values: Jumper closeness = (dj_xloc - dj_xpts) / dj_n",
+    "drives": "the NBA's published rule, literally: a touch starting 20+ ft from the basket that gets within 10 ft, not in transition",
+    "efg_num": "fgm + 0.5 x fg3m (eFG% = efg_num / fga)",
+    "fga / fgm / fg3a / fg3m / fta / tov / oreb / ast": "from the play-by-play, on those possessions",
+    "garbage": "all, or exclude (garbage time left out; the engine's flag)",
+    "hockey_ast / hockey_pa2": "the pass to the set-up passer when he held it 1 s or less (the NBA's secondary-assist window): on officially assisted makes where the set-up passer is the assister / on PA2",
+    "late": "shot clock under 4 s at the release",
+    "live_s / mchanges": "live half-court seconds with all ten dots; changes of an attacker's one-to-one defender between seconds, summed over the five",
+    "miss_n / crash_sum / defrim_sum / miss_oreb": "missed FGA with a rim arrival, 9+ of 10 dots and the next rebound within 2 events: attackers (the shooter apart) and defenders within 10 ft of the rim at rim arrival, and offensive rebounds",
+    "miss_oreb_exp": "the offensive rebounds those misses' crashing predicts: the league's OREB rate for each miss's crash count (0 / 1 / 2 / 3+) and shot (2PA / 3PA), garbage time out (meta crash_curve), summed; miss_oreb minus it is OREB over the crash count",
+    "mu_frames / mu_usum": "matchup difficulty: frames he was the one-to-one defender, and his attackers' usage (FGA per 100 on-court possessions, meta sets[].usage) x frames",
+    "mx_{origin}_{zone}_n / _pts": "PA2 by pass origin x shot zone (teams)",
+    "nx_blk_n / nx_blk_xpts": "of the nx_n shots, the blocked ones (the play-by-play credits a blocker) and their expected points. The NBA's value is the chance the shot goes in if it gets off: a blocked shot still carries it (38% on average), so over all rated shots the league reads about 1.4 points of eFG under expected. Team measures use the shots that got off (2026-11-14): expected eFG% = (nx_xpts - nx_blk_xpts) / (2 (nx_n - nx_blk_n)), making = (nx_pts - nx_xpts + nx_blk_xpts) / (nx_n - nx_blk_n); player measures keep blocked shots in",
+    "nx_n / nx_pts / nx_xpts": "field-goal attempts that carry the NBA's expected FG% (its shot details: a per-shot model, 2026-27 on; a reference beside our cells, never a target): their points, and their expected points (xFG x 2 or 3); making vs the NBA = (nx_pts - nx_xpts) / nx_n, the NBA's expected eFG% = nx_xpts / (2 nx_n)",
+    "nx_{hard,avg,easy}_n / _pts / _xpts": "the same by difficulty, on the NBA's expected eFG% (xFG, x 1.5 for a three): hard under 45%, average 45-65%, easy 65%+",
+    "onoff": "on = possessions with him on the floor; off = the team's other possessions in the set, games he missed included",
+    "pa2 / pa_any": "set-up passes (the pass into the touch that ends in the receiver's FGA) with the shot within 2 s of the catch (PA2, the NBA's catch-and-shoot window) / with any hold; pa2_pts, pa2_tracked, pa2_xpts (the shot's cell value), pa2_open (6+ ft at the release)",
+    "pa2_def_n / pa2_catch_def_sum / pa2_rel_def_sum": "PA2 on tracked shots: the receiver's nearest defender at the catch, and the closest defender at the release",
+    "pa2_from_{origin}": "PA2 by where the ball left the passer: paint, mid, arc3, corner3, backcourt, inbound (thrown from out of bounds)",
+    "pa2_k_{kind}": "PA2 by kind (first match): outlet, inbound, drive, kick (paint to a 3), paint2, swing (side to side to a 3), perim3, handoff, rim, mid3, other",
+    "pa2_nx_n / pa2_nx_xpts": "PA2 whose shot carries the NBA's expected FG%, and the NBA's expected points of those shots (xFG x 2 or 3); expected assist points = pa2 x pa2_nx_xpts / pa2_nx_n (ours: pa2 x pa2_xpts / pa2_tracked)",
+    "playtypes.json": "play types (the 11 common public play types, from the tracking; 2026-27 regular season): teams (offense, and defense = the opponents' plays) and the league (LG), players, each with garbage time in (all) or out (exclude), by playtype (site_data's codes, plus one_on_one = Isolation + Post Up, and all = every play type): counts poss (plays: each shot attempt, turnover and free-throw trip, technicals out), pts, fga, fgm, fg3a, fg3m, tov, ft_trip, and1, ft_poss (trips + and-ones), ft_made, ft_att, score (plays with a point), post_strict (Post Up plays that meet the stricter post standard). Every play is on one of the page's valid possessions (its play-by-play row's engine possession) with that possession's offense. players_incl (2026-12-04): P&R Ball Handler, Isolation, Post Up and one_on_one including passes = the plays a player finished in it + the plays finished right after his pass while he was in it; all = every play he finished + every play finished right after his pass; pass_poss / pass_pts = the part from his passes",
+    "poss_seconds": "possession length in game-clock seconds, summed: the clock's time from the possession's start to its end (the tracking's refined boundaries), so dead balls, free throws and timeouts don't count. Where the tracking clock is missing, negative or more than 5 s from the play-by-play clock (stuck or malformed), the play-by-play clock between the previous possession's last event and this one's. Until 2026-11-08 it was wall time",
+    "possessions / points": "the engine's valid possessions and their points (= the box score)",
+    "prot_nx_n / prot_nx_xpts": "the rim shots he protected that carry the NBA's expected FG%, and their NBA expected points (expected FG% x 2): Rim difficulty (NBA) = league prot_nx_xpts / prot_nx_n x his prot_nx_n - his prot_nx_xpts",
+    "prot_rim / prot_rim_fgm": "rim shots he protected: the shooter's closest defender within 6 ft of the rim, else the nearest help defender within it",
+    "rcv_*": "the shooter's side of PA2: his PA2 catches, by origin, and the defender at his catch and release",
+    "rim_alone_fga / rim_alone_fgm": "tracked rim shots with nobody around: the closest defender 4+ ft from the shooter and no other defender within 6 ft of the rim at the release (share: / (rim_help_fga + rim_nohelp_fga))",
+    "rim_help_* / rim_nohelp_*": "tracked rim shots with / without a defender other than the shooter's closest within 6 ft of the rim at the release",
+    "sets[].crash_curve": "the league's OREB% on tracked misses by attackers crashing (0 / 1 / 2 / 3+) at rim arrival, 2PA and 3PA, garbage time out",
+    "sets[].nba_xfg_share": "the share of the set's field-goal attempts that carry the NBA's expected FG% (the page hides those measures under 50%)",
+    "short_hold / long_hold": "shots 10+ ft after a hold of <= 2 s / > 2 s (the NBA's published 2 s rule; dribbles are not visible)",
+    "split": "possessions, points, touches, drives, FTA, TOV, OREB: the possession's type by the engine's rule (transition, else second chance = a possession with an offensive rebound, else half court; databallr #1641). Shots and their tracked context: the shot's own phase (second chance after an offensive player rebound earlier in the possession, else transition, else half court; the nba-pipeline shot files' rule), so the miss before the rebound stays first-chance",
+    "tfga / tfgm / tfg3m": "tracked shots: a release was measured (the denominators for everything below)",
+    "touches / touch_seconds": "offense touches he held (ball within 3 ft of his dot), and seconds with the ball",
+    "very_tight / tight / open / wide_open": "closest defender to the shooter at the release: 0-2, 2-4, 4-6, 6+ ft",
+    "wowy/<month>/*.parquet": "possession-level tables (poss, shots, touches, events; passes and players since v3) for on/off combinations computed on the server",
+    "wowy/<month>/playtypes.parquet": "one row per play: pidx (its possession in poss.parquet), player, playtype, post_strict, kind, pts, fga, fgm, three, tov, ft_trip, and1, ft_made, ft_att, an (the play's actionNumber: a trip's is its foul's), clock (its play-by-play clock), passer (the pass right before the play: a shot's set-up pass, or the pass into the touch a trip or turnover ended; 0 = none), passer_type (the passer's play type at his release), passer_credit (counted in his including-passes numbers: the receiver finished off the catch, and an isolation passer attacked)",
+    "x_n / x_pts / x_xpts / x_xloc": "tracked shots with a zone: points, and the league's points per shot in the same zone x openness cell (xpts) and in the same zone (xloc), from the frozen cells (meta openness_cells). An estimate: location = x_xloc/x_n - league, openness = (x_xpts - x_xloc)/x_n, making = (x_pts - x_xpts)/x_n",
+    "zones": "from the NBA's logged shot location: rim < 4 ft, short mid 4-14 ft, long mid 14+ ft, corner 3, arc 3",
+    "{zone}_{c,o,w}_fga / _fgm / _fg3m": "tracked shots by zone and openness: the closest defender at the release under 4 ft (c), 4-6 (o), 6+ (w)"
+  },
+  "definitions": "2026-11-08: definitions from basketball and physics; NBA numbers are a reference (better_pbp DESIGN.md 1.7)",
+  "filters": {
+    "split": "all",
+    "garbage": "all"
+  }
+}

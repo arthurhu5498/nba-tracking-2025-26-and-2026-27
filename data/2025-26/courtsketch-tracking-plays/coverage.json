@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "source": "https://www.courtsketch.com/tracking-pbp",
+  "season_set": "00225",
+  "scope": "All 18 public team play drilldowns with the ATL offense and ATL defense filters on each target game date, including garbage time. Each query returned its full reported sample. These filters can differ from the opposing team's mirrored views if a source record lacks a team label. The rows cover measured events and contain no frame-level player or ball XYZ.",
+  "families": {
+    "shots": [
+      "x",
+      "nxok",
+      "nx",
+      "open3",
+      "contested",
+      "rimalone",
+      "rimhelp",
+      "miss"
+    ],
+    "potential_assists": [
+      "pa2",
+      "pa2t",
+      "pa2nx",
+      "pa2d",
+      "kick",
+      "dd"
+    ],
+    "possessions": [
+      "adv",
+      "mchg",
+      "bm"
+    ],
+    "drives": [
+      "drives"
+    ]
+  },
+  "game_count": 12,
+  "query_count": 432,
+  "nonempty_queries": 359,
+  "max_rows_per_query": 110,
+  "rows_missing_opponent_label": 1,
+  "record_totals": {
+    "shots": 1987,
+    "potential_assists": 903,
+    "possessions": 2373,
+    "drives": 1007
+  },
+  "shot_crosscheck_source": "data/2025-26/shot-location-fallback/public-pbp-shot-locations.csv",
+  "shot_crosscheck": "Counts unique NBA field-goal action numbers. A matching shot agrees on game, action number, shooting team, shooter, period and made/missed result.",
+  "shot_crosscheck_totals": {
+    "nba_attempts": 2222,
+    "matched_attempts": 1987
+  },
+  "record_format": "Each games/<game_id>.json.gz stores unique source row payloads in records[family]. Query row_indices reproduce source order, including repeated observations. For each hit_by_position entry, add its hit value to the row at that zero-based position in the query. All other source fields, nulls and sentinels are retained. response_metadata contains the rest of the source response. response_sha256 hashes the reconstructed JSON encoded as UTF-8, sorted keys, compact separators, unescaped Unicode.",
+  "interpretation": "Potential assists are passes leading to shot attempts. CourtSketch infers touches from positions for this regular season. A shot and the pass preceding it can share an action number across families. Multiple drives can share a possession. Possession counts are the union of the measured half-court crossings, live half-court matchup changes and ball-movement views. Counts across families are not distinct plays.",
+  "games": [
+    {
+      "game_id": "0022500014",
+      "game_date": "2026-01-19",
+      "matchup": "MIL @ ATL",
+      "file": "games/0022500014.json.gz",
+      "sha256": "0252afad2ef1a1aff1415b46ed6a26b1d59b81eb09cfcc39464818e6f5cb1c3a",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 102,
+      "record_counts": {
+        "shots": 166,
+        "potential_assists": 93,
+        "possessions": 202,
+        "drives": 90
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 175,
+        "matched_attempts": 166
+      }
+    },
+    {
+      "game_id": "0022500623",
+      "game_date": "2026-01-21",
+      "matchup": "ATL @ MEM",
+      "file": "games/0022500623.json.gz",
+      "sha256": "1d44f6c5d65301bdac66ae52198b4ec6ab506ee2540a31246c298a6012613832",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 102,
+      "record_counts": {
+        "shots": 171,
+        "potential_assists": 82,
+        "possessions": 205,
+        "drives": 82
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 185,
+        "matched_attempts": 171
+      }
+    },
+    {
+      "game_id": "0022500636",
+      "game_date": "2026-01-23",
+      "matchup": "PHX @ ATL",
+      "file": "games/0022500636.json.gz",
+      "sha256": "99e81855a37ec28897d24a748c5205f91a464db4cdfeaef54a6742f9f7c8480c",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 98,
+      "record_counts": {
+        "shots": 169,
+        "potential_assists": 70,
+        "possessions": 198,
+        "drives": 74
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 176,
+        "matched_attempts": 169
+      }
+    },
+    {
+      "game_id": "0022500659",
+      "game_date": "2026-01-26",
+      "matchup": "IND @ ATL",
+      "file": "games/0022500659.json.gz",
+      "sha256": "8b49ce3707afa890db0b0f7399a7185aef7633ab546778f436f18d4cff30c1e0",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 110,
+      "record_counts": {
+        "shots": 176,
+        "potential_assists": 94,
+        "possessions": 219,
+        "drives": 97
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 191,
+        "matched_attempts": 176
+      }
+    },
+    {
+      "game_id": "0022500673",
+      "game_date": "2026-01-28",
+      "matchup": "ATL @ BOS",
+      "file": "games/0022500673.json.gz",
+      "sha256": "a63ff04a5514a4783a31875d007485cd4d9f59fa4a4874ab58fb5882b3c977f3",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 94,
+      "record_counts": {
+        "shots": 170,
+        "potential_assists": 74,
+        "possessions": 188,
+        "drives": 79
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 182,
+        "matched_attempts": 170
+      }
+    },
+    {
+      "game_id": "0022500682",
+      "game_date": "2026-01-29",
+      "matchup": "HOU @ ATL",
+      "file": "games/0022500682.json.gz",
+      "sha256": "28556bba69a926cdea0913057179039b6a739feff8edac4c537e583ef58c0b85",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 89,
+      "record_counts": {
+        "shots": 170,
+        "potential_assists": 77,
+        "possessions": 178,
+        "drives": 85
+      },
+      "rows_missing_opponent_label": 1,
+      "shot_crosscheck": {
+        "nba_attempts": 185,
+        "matched_attempts": 170
+      }
+    },
+    {
+      "game_id": "0022500698",
+      "game_date": "2026-01-31",
+      "matchup": "ATL @ IND",
+      "file": "games/0022500698.json.gz",
+      "sha256": "a9a3386bc71b205a01650f518e1699756c02357bee78f54e472d600a43645a54",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 107,
+      "record_counts": {
+        "shots": 176,
+        "potential_assists": 57,
+        "possessions": 214,
+        "drives": 97
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 186,
+        "matched_attempts": 176
+      }
+    },
+    {
+      "game_id": "0022500720",
+      "game_date": "2026-02-03",
+      "matchup": "ATL @ MIA",
+      "file": "games/0022500720.json.gz",
+      "sha256": "6131a7e546e754a01a648eec93d3b6d99a899326461ca015dc4681307de2cd5f",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 104,
+      "record_counts": {
+        "shots": 165,
+        "potential_assists": 79,
+        "possessions": 212,
+        "drives": 97
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 197,
+        "matched_attempts": 165
+      }
+    },
+    {
+      "game_id": "0022500735",
+      "game_date": "2026-02-05",
+      "matchup": "UTA @ ATL",
+      "file": "games/0022500735.json.gz",
+      "sha256": "2b1917db90b2956211a1e7efc44ec876621cd6f5cba0835d2bf8bd627ac1382a",
+      "queries": 36,
+      "nonempty_queries": 29,
+      "max_rows_per_query": 95,
+      "record_counts": {
+        "shots": 151,
+        "potential_assists": 66,
+        "possessions": 187,
+        "drives": 78
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 199,
+        "matched_attempts": 151
+      }
+    },
+    {
+      "game_id": "0022500751",
+      "game_date": "2026-02-07",
+      "matchup": "CHA @ ATL",
+      "file": "games/0022500751.json.gz",
+      "sha256": "6585fc506683657be1cfe3c1b30b4ab3319f7a3ad2914b90d75aeb8f23658163",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 92,
+      "record_counts": {
+        "shots": 167,
+        "potential_assists": 73,
+        "possessions": 185,
+        "drives": 80
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 183,
+        "matched_attempts": 167
+      }
+    },
+    {
+      "game_id": "0022500765",
+      "game_date": "2026-02-09",
+      "matchup": "ATL @ MIN",
+      "file": "games/0022500765.json.gz",
+      "sha256": "5d6de79fdc59e7ba323a14d5864f70f6f97db552f2885d68f6658932982385cd",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 98,
+      "record_counts": {
+        "shots": 163,
+        "potential_assists": 76,
+        "possessions": 197,
+        "drives": 75
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 191,
+        "matched_attempts": 163
+      }
+    },
+    {
+      "game_id": "0022500775",
+      "game_date": "2026-02-11",
+      "matchup": "ATL @ CHA",
+      "file": "games/0022500775.json.gz",
+      "sha256": "79c721a339c678b8654bc3a8292851b3650ff290a2a9ee0493069a8c1ab5037f",
+      "queries": 36,
+      "nonempty_queries": 30,
+      "max_rows_per_query": 94,
+      "record_counts": {
+        "shots": 143,
+        "potential_assists": 62,
+        "possessions": 188,
+        "drives": 73
+      },
+      "rows_missing_opponent_label": 0,
+      "shot_crosscheck": {
+        "nba_attempts": 172,
+        "matched_attempts": 143
+      }
+    }
+  ]
+}
